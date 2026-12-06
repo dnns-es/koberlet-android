@@ -17,12 +17,14 @@
 #   APPLE_ASC_KEY_P8 / APPLE_ASC_KEY_ID / APPLE_ASC_ISSUER_ID  clave API de App Store Connect
 # Ninguno esta en el repo: se generaron en Windows con OpenSSL y viven en .keys/
 # (ignorado por git) y en los secretos de GitHub.
+#
+# 06/12/2026: YA NO COMPILA SOLO AL HACER PUSH. El iPhone se reparte por UDID (Ad
+# Hoc) y Antonio lanza cada compilacion desde el panel iosDNNS. La de cada push iba
+# a TestFlight, que ya no se usa: gastaba runner de Mac y despistaba al panel («Al
+# dia» con una compilacion sin .ipa Ad Hoc).
 name: iOS
 
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['play/**', '*.md']
   pull_request:
   workflow_dispatch:
     inputs:
