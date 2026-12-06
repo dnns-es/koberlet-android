@@ -2,6 +2,13 @@
 
 Actualizado: 2026-09-30 · En `descargas.dnns.es`: **0.63.2** · En TestFlight: **0.62.x** (la 0.63.0 se compila sola al hacer push) · En Google Play: **0.56.1**, canal de prueba cerrada · Plan: `PLAN.md` · Fase 1: `FASE1.md`
 
+## 2.17.0 — Mismo número en todos los sistemas (06/12/2026)
+
+Decisión de Antonio: Windows, Mac, Android e iPhone llevan desde ahora el MISMO
+número. Se salta de la 0.63.5 a la 2.17.0 (el escritorio iba por la 2.16.16). Sin
+cambios de funcionamiento. Android acepta el salto: versionCode 6305 -> 21700.
+iPhone se reparte por UDID (Ad Hoc), ya no por TestFlight; Google Play queda fuera.
+
 ## 0.63.5 — Ruso (24/10/2026)
 
 Pedido por un usuario en Telegram el mismo día. Es la primera vez que la app lleva
