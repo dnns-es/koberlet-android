@@ -1414,11 +1414,13 @@ const EN = {
         'This version updates itself from Google Play.',
     'Esta versión se actualiza desde Google Play.':
         'This version is updated from Google Play.',
-    // Y estas en la de iPhone, donde actualiza TestFlight o la App Store.
-    'Esta versión se actualiza sola desde TestFlight o la App Store.':
-        'This version updates itself from TestFlight or the App Store.',
-    'Esta versión se actualiza desde TestFlight o la App Store.':
-        'This version is updated from TestFlight or the App Store.',
+    // Y estas en la de iPhone, que se reparte por UDID (Ad Hoc) desde el 06/12/2026.
+    'En el iPhone se instala desde la página de instalación.':
+        'On iPhone it is installed from the install page.',
+    'Se abre en Safari: pulsa «Instalar» y, cuando acabe, vuelve a abrir Koberlet. Tu bóveda no se toca.':
+        'It opens in Safari: tap "Install" and, when it finishes, open Koberlet again. Your vault is not touched.',
+    'Abrir la página de instalación':
+        'Open the install page',
     'No se pudo comprobar: sin conexión con el servidor de descargas.':
         'Could not check: no connection to the download server.',
     'Estás al día: versión {0}.': 'You are up to date: version {0}.',

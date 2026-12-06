@@ -1345,10 +1345,12 @@ export const RU = {
     'Esta versión se actualiza sola desde Google Play.':
         'Эта версия обновляется сама через Google Play.',
     'Esta versión se actualiza desde Google Play.': 'Эта версия обновляется через Google Play.',
-    'Esta versión se actualiza sola desde TestFlight o la App Store.':
-        'Эта версия обновляется сама через TestFlight или App Store.',
-    'Esta versión se actualiza desde TestFlight o la App Store.':
-        'Эта версия обновляется через TestFlight или App Store.',
+    'En el iPhone se instala desde la página de instalación.':
+        'На iPhone установка выполняется со страницы установки.',
+    'Se abre en Safari: pulsa «Instalar» y, cuando acabe, vuelve a abrir Koberlet. Tu bóveda no se toca.':
+        'Откроется Safari: нажмите «Установить», а когда закончится, снова откройте Koberlet. Ваше хранилище не затрагивается.',
+    'Abrir la página de instalación':
+        'Открыть страницу установки',
     'No se pudo comprobar: sin conexión con el servidor de descargas.':
         'Не удалось проверить: нет связи с сервером загрузок.',
     'Estás al día: versión {0}.': 'У вас последняя версия: {0}.',

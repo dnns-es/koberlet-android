@@ -9,6 +9,15 @@ número. Se salta de la 0.63.5 a la 2.17.0 (el escritorio iba por la 2.16.16). S
 cambios de funcionamiento. Android acepta el salto: versionCode 6305 -> 21700.
 iPhone se reparte por UDID (Ad Hoc), ya no por TestFlight; Google Play queda fuera.
 
+**Aviso de versión nueva en iPhone** (mismo día, 2.17.0 compilación 41 en adelante):
+al abrir la app y en Info → «Comprobar si hay versión nueva», compara versión +
+compilación instaladas (`App.getInfo`) con el `bundle-version` de
+`descargas.dnns.es/7701cf39d1/koberlet-ios/manifest.plist` y, si hay una mayor,
+enseña un aviso con «Abrir la página de instalación» (Safari). Solo en el canal
+`ios` (`HAY_AVISO_ADHOC`); apagarlo si algún día va a la App Store. Pruebas en
+`test/aviso-iphone.test.js`. Ojo: quien tenga la #40 o anterior no tiene el aviso;
+esa última vez hay que decirle que reinstale desde el enlace.
+
 ## 0.63.5 — Ruso (24/10/2026)
 
 Pedido por un usuario en Telegram el mismo día. Es la primera vez que la app lleva

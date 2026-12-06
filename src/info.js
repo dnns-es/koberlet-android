@@ -11,7 +11,7 @@ import { esNativo } from './red.js';
 import { t } from './idioma.js';
 import { comprobar, avisarSiHay } from './actualizar.js';
 import { bloquePoliticas } from './politicas.js';
-import { CANAL, HAY_ACTUALIZACION_PROPIA } from './canal.js';
+import { CANAL, HAY_ACTUALIZACION_PROPIA, HAY_AVISO_ADHOC } from './canal.js';
 
 function elemento(tag, texto, clase) {
     const e = document.createElement(tag);
@@ -64,12 +64,10 @@ export function pintarInfo(raiz, ctx) {
     // Las actualizaciones van aqui, junto a la version, igual que en el escritorio:
     // es donde uno mira cuando se pregunta "¿tengo la ultima?".
     const estado = elemento('div');
-    if (!HAY_ACTUALIZACION_PROPIA) {
-        // Compilacion de tienda (Google Play o iPhone): actualiza sola y en segundo
-        // plano. Poner aqui un boton que no hace nada seria peor que no ponerlo.
-        c.append(elemento('p', t(CANAL === 'ios'
-            ? 'Esta versión se actualiza sola desde TestFlight o la App Store.'
-            : 'Esta versión se actualiza sola desde Google Play.'), 'nota'));
+    if (!HAY_ACTUALIZACION_PROPIA && !HAY_AVISO_ADHOC) {
+        // Compilacion de Google Play: actualiza sola y en segundo plano. Poner aqui
+        // un boton que no hace nada seria peor que no ponerlo.
+        c.append(elemento('p', t('Esta versión se actualiza sola desde Google Play.'), 'nota'));
     } else if (esNativo()) {
         const b = document.createElement('button');
         b.className = 'secundario';

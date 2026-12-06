@@ -15,10 +15,13 @@
 //                cuesta la app y la cuenta. Ahi actualiza la tienda, sola y sin que
 //                el dueño tenga que aceptar nada.
 //
-//   'ios'     -> iPhone, por TestFlight o App Store. Tampoco lleva actualizacion
-//                propia: en iOS no existe siquiera "instalar un paquete" fuera de
-//                la tienda, y Apple lo prohibe igual que Play. Actualiza TestFlight
-//                (o la App Store) por su cuenta.
+//   'ios'     -> iPhone. Desde el 06/12/2026 se reparte por UDID (Ad Hoc), ya no
+//                por TestFlight. La app no instala nada: en iOS no existe
+//                "instalar un paquete" desde dentro. Lo que hace es AVISAR de que
+//                hay version nueva (mira el manifest.plist publicado) y llevar a
+//                la pagina de instalacion, que abre Safari. Si algun dia va a la
+//                App Store, HAY_AVISO_ADHOC tiene que apagarse: alli Apple no deja
+//                mandar al usuario a instalar por fuera de la tienda.
 //
 // El valor lo fija Vite al compilar (`vite build --mode play|ios`), asi que
 // estas comparaciones son constantes y el empaquetador se lleva por delante el
@@ -29,6 +32,9 @@ export const CANAL = __CANAL__;
 
 /** Cierto solo en la compilacion que se cuelga en descargas.dnns.es. */
 export const HAY_ACTUALIZACION_PROPIA = __CANAL__ === 'directa';
+
+/** iPhone por UDID: avisa de version nueva y lleva a la pagina de instalacion. */
+export const HAY_AVISO_ADHOC = __CANAL__ === 'ios';
 
 /**
  * Conectar con paginas web (WalletConnect). Fuera de Google Play a proposito.
