@@ -152,7 +152,12 @@ export async function getTexto(url, opciones = {}) {
     }
 }
 
-async function getTextoSinCola(url, { esperaMs = ESPERA_MS } = {}) {
+// `cabeceras` hace falta porque el indexador propio (kdaindex) va a pedir
+// X-API-Key cuando cierre el acceso anonimo. En el aparato el GET sale por
+// CapacitorHttp -nativo, sin CORS-, pero en el navegador (npm run dev y la
+// maqueta web) una cabecera a medida obliga al servidor a contestar antes al
+// OPTIONS de permiso: si kdaindex no lo deja pasar, ahi deja de funcionar.
+async function getTextoSinCola(url, { esperaMs = ESPERA_MS, cabeceras = null } = {}) {
     const t0 = performance.now();
 
     if (esNativo()) {
@@ -162,6 +167,7 @@ async function getTextoSinCola(url, { esperaMs = ESPERA_MS } = {}) {
             responseType: 'text',
             connectTimeout: esperaMs,
             readTimeout: esperaMs,
+            ...(cabeceras ? { headers: cabeceras } : {}),
         });
         const texto = typeof res.data === 'string' ? res.data : JSON.stringify(res.data);
         return { status: res.status, texto, ms: Math.round(performance.now() - t0) };
@@ -170,7 +176,7 @@ async function getTextoSinCola(url, { esperaMs = ESPERA_MS } = {}) {
     const corte = new AbortController();
     const reloj = setTimeout(() => corte.abort(), esperaMs);
     try {
-        const res = await fetch(url, { signal: corte.signal });
+        const res = await fetch(url, { signal: corte.signal, ...(cabeceras ? { headers: cabeceras } : {}) });
         const texto = await res.text();
         return { status: res.status, texto, ms: Math.round(performance.now() - t0) };
     } catch (e) {

@@ -17,6 +17,12 @@ import { reservas } from './ordenes.js';
 const COINGECKO = 'https://api.coingecko.com/api/v3/simple/price?ids=kadena,ethereum'
     + '&vs_currencies=' + CODIGOS.join(',') + '&include_24hr_change=true';
 const KDAINDEX = 'https://kdaindex.dnns.es/txs/account/';
+// La clave identifica el CANAL "Koberlet Android" ante kdaindex. No es un secreto:
+// viaja dentro del APK que se reparte, asi que cualquiera la puede sacar, y no
+// autoriza mas que el nivel de uso del monedero. Esta puesta ya para que, cuando
+// kdaindex cierre el acceso anonimo, el historial siga funcionando en los moviles
+// que no se actualicen ese mismo dia. Revocable desde el panel del indexador.
+const KDAINDEX_CAB = { 'X-API-Key': 'kdx_AsYQDoDqvbGwcN0Eq-6CWzzxO2oFXGGG' };
 
 // El precio se guarda un rato: abrir la app no tiene por que pedirlo cada vez, y
 // CoinGecko corta el grifo si se le llama demasiado desde la misma IP.
@@ -180,7 +186,8 @@ function conMoneda(valor, elegida, cuando) {
  * dinero fue a donde tenia que ir.
  */
 export async function movimientos(cuenta, { limite = 25 } = {}) {
-    const { json } = await getJson(KDAINDEX + encodeURIComponent(cuenta), { esperaMs: 15000 });
+    const { json } = await getJson(KDAINDEX + encodeURIComponent(cuenta),
+        { esperaMs: 15000, cabeceras: KDAINDEX_CAB });
     if (!Array.isArray(json)) return [];
     return json.slice(0, limite).map((m) => {
         const entra = m.toAccount === cuenta;
