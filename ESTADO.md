@@ -2,6 +2,13 @@
 
 Actualizado: 2026-09-30 · En `descargas.dnns.es`: **0.63.2** · En TestFlight: **0.62.x** (la 0.63.0 se compila sola al hacer push) · En Google Play: **0.56.1**, canal de prueba cerrada · Plan: `PLAN.md` · Fase 1: `FASE1.md`
 
+## 2.17.1 — Acompaña al arreglo del puente del escritorio (14/12/2026)
+
+En el móvil no cambia nada funcional: sube el número para seguir igual que el escritorio, cuya
+2.17.1 cambia de nodo de Ethereum solo ante un 429, para el envío si no puede cotizar el pago
+del puente y pone un tope de tiempo a la carga de saldos. El móvil ya probaba sus nodos EVM
+uno tras otro en cada lectura (src/lib/puente.js, src/lib/ethswap.js).
+
 ## 2.17.0 — Mismo número en todos los sistemas (06/12/2026)
 
 Decisión de Antonio: Windows, Mac, Android e iPhone llevan desde ahora el MISMO
