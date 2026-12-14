@@ -2,6 +2,12 @@
 
 Actualizado: 2026-09-30 · En `descargas.dnns.es`: **0.63.2** · En TestFlight: **0.62.x** (la 0.63.0 se compila sola al hacer push) · En Google Play: **0.56.1**, canal de prueba cerrada · Plan: `PLAN.md` · Fase 1: `FASE1.md`
 
+## 2.17.2 — Acompaña a la corrección del escritorio (14/12/2026)
+
+Sin cambios funcionales en el móvil: la 2.17.1 del escritorio cambiaba de nodo de Ethereum ante
+un 429, pero un nodo que aceptaba la conexión y se callaba seguía con los 300 s de fábrica de
+ethers y dejaba la tarjeta en «sin conexión». La 2.17.2 pone un tope de 7 s por nodo.
+
 ## 2.17.1 — Acompaña al arreglo del puente del escritorio (14/12/2026)
 
 En el móvil no cambia nada funcional: sube el número para seguir igual que el escritorio, cuya
