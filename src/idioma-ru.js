@@ -93,6 +93,14 @@ export const RU = {
     'Total': 'Всего',
     'Chain {0}': 'Чейн {0}',
     '{0} · suma de {1} chains': '{0} · в сумме по {1} чейнам',
+    // --- 2.18.0: el total de todas las carteras ---
+    'Todas las carteras': 'Все кошельки',
+    'Sumando todas las carteras…': 'Считаем все кошельки…',
+    'No se ha podido saber el precio': 'Не удалось узнать цену',
+    'No se ha podido sumar': 'Не удалось посчитать сумму',
+    '{0} de {1} carteras': '{0} из {1} кошельков',
+    'suma de {0} carteras': 'в сумме по {0} кошелькам',
+    'suma de {0} carteras · {1} sin contar del todo': 'в сумме по {0} кошелькам · {1} посчитаны не полностью',
     'Esta cuenta todavía no tiene KDA. Es normal en una cartera recién creada.':
         'На этом счёте пока нет KDA. Для только что созданного кошелька это нормально.',
     'Esa cuenta no es válida para Kadena.': 'Это недействительный счёт Kadena.',

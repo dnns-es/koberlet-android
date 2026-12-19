@@ -2,6 +2,19 @@
 
 Actualizado: 2026-09-30 · En `descargas.dnns.es`: **0.63.2** · En TestFlight: **0.62.x** (la 0.63.0 se compila sola al hacer push) · En Google Play: **0.56.1**, canal de prueba cerrada · Plan: `PLAN.md` · Fase 1: `FASE1.md`
 
+## 2.18.0 — Total de todas las carteras y moneda del aparato (19/12/2026)
+
+- **Total de todas las carteras.** Arriba del Panel, una tarjeta nueva suma el valor de todas las
+  carteras visibles en la moneda elegida. Se llena segun van llegando los saldos, no espera a
+  tenerlos todos. Se tapa con el ojito igual que el resto de cifras (`body.sinsaldos`). Solo sale
+  cuando hay dos o mas carteras: con una sola seria el mismo numero que el de su propia tarjeta.
+  Si alguna cartera no se puede leer entera lo dice en el pie («2 de 3 carteras»), y si no se lee
+  ninguna pone «—», nunca 0. La logica va aparte en `src/total-carteras.js`, sin DOM, con los
+  lectores inyectables para poder probarla.
+- **Moneda de fabrica.** Ya no es siempre el euro: arranca con la de la region del aparato
+  (`monedaDelSistema()` en `src/moneda.js`). Lo elegido en Ajustes sigue mandando por encima.
+- Pruebas nuevas: `test/total-carteras.test.js` y `test/moneda-sistema.test.js`. 132 pruebas, 0 fallos.
+
 ## 2.17.3 — Acompaña al arreglo de la firma externa del escritorio (19/12/2026)
 
 Sin cambios funcionales en el móvil: sube el número para seguir igual que el escritorio, cuya

@@ -105,6 +105,14 @@ const EN = {
     'Total': 'Total',
     'Chain {0}': 'Chain {0}',
     '{0} · suma de {1} chains': '{0} · across {1} chains',
+    // --- 2.18.0: el total de todas las carteras ---
+    'Todas las carteras': 'All wallets',
+    'Sumando todas las carteras…': 'Adding up all your wallets…',
+    'No se ha podido saber el precio': 'The price could not be found',
+    'No se ha podido sumar': 'The total could not be worked out',
+    '{0} de {1} carteras': '{0} of {1} wallets',
+    'suma de {0} carteras': 'across {0} wallets',
+    'suma de {0} carteras · {1} sin contar del todo': 'across {0} wallets · {1} not fully counted',
     'Esta cuenta todavía no tiene KDA. Es normal en una cartera recién creada.':
         'This account has no KDA yet. That is normal in a brand new wallet.',
     'Esa cuenta no es válida para Kadena.': 'That is not a valid Kadena account.',

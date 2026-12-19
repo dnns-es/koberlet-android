@@ -36,13 +36,39 @@ export const MONEDAS = {
 
 export const CODIGOS = Object.keys(MONEDAS);
 
-/** La elegida: 'eur' | 'usd' | 'gbp' | 'chf'. Euro si no hay nada guardado. */
+/**
+ * La que usa el aparato, mirando la región del idioma del sistema (19-12-2026).
+ *
+ * Antes se arrancaba SIEMPRE en euros, que es la moneda de quien escribe esto. A un
+ * inglés o a un americano le salía el total en una moneda que no es la suya hasta que
+ * lo descubría en Ajustes, y un total en la moneda equivocada no se lee como un error:
+ * se lee como una cifra, y se toman decisiones con ella.
+ *
+ * Fuera de Europa se enseña el dólar, que es con lo que cotiza una cripto.
+ */
+export function monedaDelSistema() {
+    const EURO = ['ES', 'DE', 'FR', 'IT', 'PT', 'NL', 'IE', 'AT', 'BE', 'FI', 'GR', 'SK', 'SI',
+        'LV', 'LT', 'EE', 'LU', 'CY', 'MT', 'HR', 'AD', 'MC', 'SM', 'VA', 'ME', 'XK'];
+    try {
+        const l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        const reg = (new Intl.Locale(l).region || l.split('-')[1] || '').toUpperCase();
+        if (reg === 'GB') return 'gbp';
+        if (reg === 'CH' || reg === 'LI') return 'chf';
+        if (EURO.includes(reg)) return 'eur';
+        if (reg) return 'usd';
+        return /^en/i.test(l) ? 'usd' : 'eur';   // idioma sin región: «en» a secas
+    } catch (_) {
+        return 'eur';
+    }
+}
+
+/** La elegida: 'eur' | 'usd' | 'gbp' | 'chf'. Sin nada guardado, la del aparato. */
 export function monedaElegida() {
     try {
         const m = localStorage.getItem(LLAVE);
-        return CODIGOS.includes(m) ? m : 'eur';
+        return CODIGOS.includes(m) ? m : monedaDelSistema();
     } catch (_) {
-        return 'eur';                                  // navegación privada
+        return monedaDelSistema();                     // navegación privada
     }
 }
 

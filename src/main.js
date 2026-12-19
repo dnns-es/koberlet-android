@@ -291,9 +291,68 @@ async function pintarPanel(cuentas) {
         : donde;
 
     app().append(chipCartera(grupo, porCartera));
+    // Con una sola cartera, el total de todas es el mismo número que el de abajo: dos veces
+    // la misma cifra, una encima de otra, no informa de nada. Desde dos, sí.
+    if (porCartera.size > 1) app().append(tarjetaTotalTodas(porCartera));
     app().append(tarjetaCartera(grupo));
     app().append(bloqueConsultaLibre());
     app().append(boton(t('Refrescar'), () => pintarSeccion('panel'), 'secundario'));
+}
+
+/**
+ * CUÁNTO HAY EN TOTAL, sumando todas las carteras (19-12-2026).
+ *
+ * El Panel enseña una cartera cada vez, y con eso se había perdido la pregunta más
+ * sencilla: «¿cuánto tengo?». Va arriba del todo, en la moneda elegida -que de fábrica
+ * es la del aparato-, y se tapa con el ojito igual que el resto: usa las mismas clases
+ * `cifra` y `pie`, que es lo que mira el CSS de `body.sinsaldos`.
+ *
+ * Suma según llega, cartera a cartera, en vez de esperar a que estén todas: con cuatro
+ * carteras y un nodo lento, esperar al final es mirar unos puntos suspensivos diez
+ * segundos. Y si alguna no se pudo leer entera, el pie lo dice: el número de un monedero
+ * que se come una cartera en silencio se lee como completo, y no lo es.
+ */
+function tarjetaTotalTodas(porCartera) {
+    const c = caja('total-todas');
+    const bloque = texto('div', null, 'total');
+    const cifra = texto('div', '…', 'cifra');
+    const pie = texto('div', t('Sumando todas las carteras…'), 'pie');
+    bloque.append(cifra, pie);
+    c.append(texto('div', t('Todas las carteras'), 'izq'), bloque);
+
+    (async () => {
+        try {
+            const p = await precioKda({ red: redActiva });
+            if (!p) { pie.textContent = t('No se ha podido saber el precio'); cifra.textContent = '—'; return; }
+            const { totalDeTodas } = await import('./total-carteras.js');
+            const { saldosEvm } = await import('./lib/puente.js');
+            const pinta = (r) => {
+                // Ni una sola cartera leida: eso no es «tienes 0 €», es «no se ha podido
+                // preguntar». Un cero ahi es de las peores cosas que puede enseñar un monedero.
+                if (r.carteras.every((x) => x.fiat === null)) {
+                    cifra.textContent = '—';
+                    pie.textContent = t('No se ha podido preguntar el saldo');
+                    return;
+                }
+                cifra.textContent = formateaDinero(r.fiat, locale());
+                pie.textContent = r.hechas < r.total
+                    ? t('{0} de {1} carteras', r.hechas, r.total)
+                    : (r.faltan
+                        ? t('suma de {0} carteras · {1} sin contar del todo', r.total, r.faltan)
+                        : t('suma de {0} carteras', r.total));
+            };
+            const r = await totalDeTodas(porCartera, {
+                red: redActiva, chains: CHAINS, tokens: tokensDeRed(redActiva),
+                precio: p, saldosEvm, alPaso: pinta,
+            });
+            pinta({ ...r, hechas: r.carteras.length, total: r.carteras.length });
+        } catch (_) {
+            cifra.textContent = '—';
+            pie.textContent = t('No se ha podido sumar');
+        }
+    })();
+
+    return c;
 }
 
 /**

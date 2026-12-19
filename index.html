@@ -180,6 +180,13 @@
         .total .cifra.tocable:active { opacity: .6; }
         .total .cifra small { font-size: 14px; font-weight: 600; color: var(--suave); margin-left: 4px; }
         .total .pie { font-size: 12px; color: var(--suave); }
+        /* La suma de TODAS las carteras, arriba del Panel. Va en cifra más pequeña que la
+           de la cartera que se está mirando a propósito: la grande es la de abajo, que es
+           con la que se opera; esta solo contesta «cuánto tengo en total». */
+        .total-todas { padding: 10px 14px; }
+        .total-todas .izq { font-size: 12px; color: var(--suave); }
+        .total-todas .total { padding: 2px 0 0; text-align: left; }
+        .total-todas .total .cifra { font-size: 22px; }
         /* La dirección TIENE que poder seleccionarse con el dedo. El WebView de
            Android no deja seleccionar texto normal salvo que se diga aquí, y una
            cuenta de 66 caracteres no se copia a mano sin equivocarse. */
