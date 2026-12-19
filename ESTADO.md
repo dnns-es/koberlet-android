@@ -2,6 +2,12 @@
 
 Actualizado: 2026-09-30 · En `descargas.dnns.es`: **0.63.2** · En TestFlight: **0.62.x** (la 0.63.0 se compila sola al hacer push) · En Google Play: **0.56.1**, canal de prueba cerrada · Plan: `PLAN.md` · Fase 1: `FASE1.md`
 
+## 2.17.3 — Acompaña al arreglo de la firma externa del escritorio (19/12/2026)
+
+Sin cambios funcionales en el móvil: sube el número para seguir igual que el escritorio, cuya
+2.17.3 arregla la ventana de firma de WalletConnect, que al llegar un comando largo crecía hasta
+salirse de la pantalla y dejaba la contraseña y los botones Firmar/Rechazar fuera de alcance.
+
 ## 2.17.2 — Acompaña a la corrección del escritorio (14/12/2026)
 
 Sin cambios funcionales en el móvil: la 2.17.1 del escritorio cambiaba de nodo de Ethereum ante
