@@ -313,3 +313,25 @@ test('la bóveda simulada lleva su cerrojo', () => {
     assert.match(simulada, /throw new Error/,
         'El cerrojo tiene que lanzar, no avisar');
 });
+
+// --- 7. El ojito tiene que poder tapar cualquier cifra ----------------------
+
+test('ninguna regla de CSS le gana al ojito', () => {
+    // La 2.18.0 salio con la cifra del total de todas las carteras a la vista con
+    // el ojito cerrado: `.total-todas .total .cifra` son tres clases y le ganaba
+    // por especificidad a `body.sinsaldos .cifra` (dos clases y un elemento), asi
+    // que el `font-size: 0` que tapa el numero no llegaba a aplicarse. Cualquier
+    // regla que fije el tamano de una `.cifra`, `.der` o `.pie` tiene que dejar
+    // fuera el caso tapado, con `body:not(.sinsaldos)` delante.
+    const html = readFileSync(join(RAIZ, 'index.html'), 'utf8');
+    const estilos = [...html.matchAll(/^\s*([^\n{}]*\.(?:cifra|der|pie)[^\n{}]*)\{([^}]*)\}/gm)];
+    assert.ok(estilos.length >= 3, 'No he sabido leer las reglas de .cifra/.der/.pie');
+
+    const malas = estilos
+        .filter(([, sel, cuerpo]) => /font-size/.test(cuerpo))
+        .map(([, sel]) => sel.trim())
+        .filter((sel) => !/body\.sinsaldos/.test(sel) && !/body:not\(\.sinsaldos\)/.test(sel))
+        .filter((sel) => /\.[a-z-]+\s+.*\.[a-z-]+\s+\.(cifra|der|pie)/.test(sel));
+    assert.deepEqual(malas, [],
+        'Estas reglas le ganan al ojito y dejan la cifra a la vista:\n  ' + malas.join('\n  '));
+});

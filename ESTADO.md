@@ -2,6 +2,15 @@
 
 Actualizado: 2026-09-30 · En `descargas.dnns.es`: **0.63.2** · En TestFlight: **0.62.x** (la 0.63.0 se compila sola al hacer push) · En Google Play: **0.56.1**, canal de prueba cerrada · Plan: `PLAN.md` · Fase 1: `FASE1.md`
 
+## 2.18.1 — El ojito vuelve a tapar el total de todas las carteras (19/12/2026)
+
+La 2.18.0 salio con la cifra del total a la vista aunque el ojito estuviera cerrado: la regla
+`.total-todas .total .cifra` son tres clases y le ganaba por especificidad a `body.sinsaldos
+.cifra` (dos clases y un elemento), asi que el `font-size: 0` que borra el numero no llegaba a
+aplicarse y se leia la cifra al lado de los puntitos. Ahora esa regla solo vale con el ojito
+abierto. Prueba nueva en `test/estatica.test.js`: cualquier regla que fije el tamano de una
+`.cifra`, `.der` o `.pie` sin respetar el ojito hace fallar las pruebas. 133 pruebas, 0 fallos.
+
 ## 2.18.0 — Total de todas las carteras y moneda del aparato (19/12/2026)
 
 - **Total de todas las carteras.** Arriba del Panel, una tarjeta nueva suma el valor de todas las
